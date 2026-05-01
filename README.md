@@ -1,94 +1,101 @@
-# GNN Health Prediction with Message Passing Neural Networks
+# GNN Health Prediction Portfolio Project
 
-This portfolio project demonstrates a graph-based machine learning workflow using **PyTorch** and **PyTorch Geometric**. The notebook builds intuition for graph data, message passing, graph convolution, pooling, and graph-level classification.
+This repository contains a beginner-friendly **Graph Neural Network (GNN)** project for graph-based health or biomedical prediction tasks. The project demonstrates how graph data can be processed using **PyTorch Geometric** and how a neural network can learn from node features, edges, and graph structure.
 
-## Project Goal
+The main notebook in this repository is:
 
-The goal is to use a Graph Neural Network (GNN) to classify graph-structured health or biomedical data. The included notebook uses the MUTAG graph classification dataset as a small example dataset for learning message passing and graph-level prediction.
+```text
+mpnn_graph_health_prediction.ipynb
+```
 
-## Why This Project Matters
+## Project Overview
 
-Many healthcare and biomedical problems can naturally be represented as graphs:
+Traditional machine learning models usually work with table-like data. However, many healthcare and biomedical problems are naturally represented as graphs.
 
-- Patients connected to diagnoses, medications, procedures, or visits
-- Molecules represented as atoms and bonds
-- Medical concepts connected through knowledge graphs
+Examples include:
+
+- Molecules, where atoms are nodes and chemical bonds are edges
 - Patient similarity networks
-- Disease progression pathways
+- Disease-gene interaction networks
+- Drug-protein interaction networks
+- Medical knowledge graphs
 
-Graph Neural Networks are useful because they can learn from both node features and the relationships between nodes.
+This project focuses on using a **Graph Neural Network** approach to learn patterns from graph-structured data.
 
-## Repository Structure
+## Repository Files
 
 ```text
 gnn-health-prediction-profile-project/
 ├── README.md
-├── requirements.txt
 ├── .gitignore
+├── requirements.txt
 ├── LICENSE
-├── NOTEBOOK_CLEANUP_REPORT.md
-├── notebooks/
-│   └── mpnn_graph_health_prediction.ipynb
-├── src/
-│   └── __init__.py
-├── data/
-│   └── README.md
-└── outputs/
-    └── .gitkeep
+├── Data_README.md
+└── mpnn_graph_health_prediction.ipynb
 ```
 
-## Notebook Contents
+## Main Notebook
 
-The main notebook includes:
+### `mpnn_graph_health_prediction.ipynb`
 
-1. Introduction to graph data in PyTorch Geometric
-2. Creating a graph object using `torch_geometric.data.Data`
-3. Loading the MUTAG dataset
-4. Splitting graph data into training and test sets
-5. Implementing a custom GCN-style message passing layer
-6. Building a graph classification model
-7. Training and evaluating the model
+This notebook includes:
 
-## Main Tools Used
+- Loading graph-based data
+- Understanding graph objects in PyTorch Geometric
+- Exploring node features, edge indices, and labels
+- Building a Graph Neural Network model
+- Training the model
+- Evaluating prediction performance
+- Explaining how graph learning can be useful for healthcare-related prediction tasks
+
+## Tools and Libraries
+
+This project uses:
 
 - Python
 - PyTorch
 - PyTorch Geometric
 - NumPy
 - scikit-learn
+- Matplotlib
 - Jupyter Notebook
 
-## Setup Instructions
+## How to Run This Project
 
-Create and activate a virtual environment:
-
-```bash
-python -m venv .venv
-```
-
-On Windows:
+### 1. Clone the Repository
 
 ```bash
-.venv\Scripts\activate
+git clone https://github.com/YOUR-USERNAME/gnn-health-prediction-profile-project.git
+cd gnn-health-prediction-profile-project
 ```
 
-On macOS or Linux:
+Replace `YOUR-USERNAME` with your GitHub username.
+
+### 2. Create a Virtual Environment
+
+For Windows:
 
 ```bash
-source .venv/bin/activate
+python -m venv venv
+venv\Scripts\activate
 ```
 
-Install the required packages:
+For macOS or Linux:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Requirements
 
 ```bash
 pip install -r requirements.txt
 ```
 
-> Note: PyTorch Geometric installation can depend on your PyTorch version and operating system. If `pip install -r requirements.txt` does not install PyTorch Geometric correctly, follow the official PyTorch Geometric installation guide for your environment.
+If PyTorch Geometric gives an installation error, install it by following the official PyTorch Geometric installation instructions for your Python, PyTorch, and CUDA version.
 
-## How to Run
-
-Start Jupyter:
+### 4. Open the Notebook
 
 ```bash
 jupyter notebook
@@ -97,41 +104,63 @@ jupyter notebook
 Then open:
 
 ```text
-notebooks/mpnn_graph_health_prediction.ipynb
+mpnn_graph_health_prediction.ipynb
 ```
 
-Run the notebook from top to bottom.
+## Dataset Note
 
-The MUTAG dataset will be downloaded automatically by PyTorch Geometric into:
+This project is designed for graph-based learning. If the notebook downloads a public dataset automatically, you do not need to manually upload the dataset to GitHub.
+
+Do not upload private healthcare data or restricted course datasets. Keep raw data files out of GitHub unless you have permission to share them.
+
+See:
 
 ```text
-data/mutag
+Data_README.md
 ```
 
-## Portfolio Summary
+for more information about data usage.
 
-This project shows that I can:
+## Skills Demonstrated
 
-- Work with graph-structured data
-- Use PyTorch Geometric
-- Build a message passing model
-- Implement a graph convolution layer
-- Train and evaluate a graph classification model
-- Present machine learning work in a clean GitHub repository
+This project demonstrates:
 
-## Important Notes
+- Graph data representation
+- Message passing concepts
+- Graph Neural Network modeling
+- PyTorch Geometric workflow
+- Model training and evaluation
+- Healthcare and biomedical AI project organization
+- GitHub portfolio project documentation
 
-This repository is for learning and portfolio demonstration. It does not provide medical advice and should not be used for clinical decision-making.
+## Why This Project Matters
 
-If adapting this project to real healthcare data, make sure all privacy, security, and data-use requirements are followed.
+Many real-world healthcare and biomedical problems are connected-data problems. A GNN can learn from relationships between objects, not just from individual rows in a table.
+
+This makes GNNs useful for tasks such as:
+
+- Molecular property prediction
+- Drug discovery
+- Disease classification
+- Patient similarity modeling
+- Medical network analysis
 
 ## Future Improvements
 
-Possible next steps:
+Possible next steps for this project:
 
-- Add experiment tracking
-- Compare GCN, GAT, and GraphSAGE models
-- Add plots for training and test accuracy
-- Add model saving and loading
-- Add a separate Python training script
-- Use a real permitted healthcare graph dataset
+- Add model performance visualizations
+- Compare GCN, GAT, and MPNN models
+- Add confusion matrix and classification report
+- Add more explanation cells for beginners
+- Convert the notebook into a Python training script
+- Add experiment results to the README
+- Deploy a simple demo using Streamlit
+
+## Author
+
+Created by **Nobel789** as a machine learning and healthcare AI portfolio project.
+
+## License
+
+This project is licensed under the MIT License.
